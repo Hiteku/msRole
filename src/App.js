@@ -79,7 +79,7 @@ function RadioOptions({ options, selected, handleOptionChange }) {
 const RoleDirectory = () => {
   const [currentPage, setCurrentPage] = useState('傳授技能');
   const [sortBy, setSortBy] = useState("group");
-  const [isImageVisible, setIsImageVisible] = useState(false);
+  // const [isImageVisible, setIsImageVisible] = useState(false);
 
   const handlePageChange = (page) => {
     setCurrentPage(page);
@@ -89,13 +89,13 @@ const RoleDirectory = () => {
     setSortBy(event.target.value);
   };
 
-  const handleToggleImage = () => {
-    setIsImageVisible(!isImageVisible);
-  };
+  // const handleToggleImage = () => {
+  //   setIsImageVisible(!isImageVisible);
+  // };
 
   return (
     <div className="flex-container">
-      <h1>楓之谷職業列表 <img src="https://hiteku.github.io/img/ms/icon/迷你殺人鯨.png" alt=""/></h1>
+      <h1>新楓之谷職業列表 <img src="https://hiteku.github.io/img/ms/icon/迷你殺人鯨.png" alt=""/></h1>
       <div className="page-buttons">
         <button
           className={currentPage === '傳授技能' ? "active" : ""}
@@ -132,7 +132,7 @@ const RoleDirectory = () => {
             showBattlefieldEffect={false}
             showDoubleFinishingEffect={false}
             sortBy={"group"}
-            isImageVisible={isImageVisible}
+            // isImageVisible={isImageVisible}
           />
         )}
         {currentPage === '戰地拼圖' && (
@@ -143,7 +143,7 @@ const RoleDirectory = () => {
             showBattlefieldEffect={true}
             showDoubleFinishingEffect={false}
             sortBy={sortBy}
-            isImageVisible={isImageVisible}
+            // isImageVisible={isImageVisible}
           />
         )}
         {currentPage === '能力資訊' && (
@@ -154,14 +154,14 @@ const RoleDirectory = () => {
             showBattlefieldEffect={false}
             showDoubleFinishingEffect={true}
             sortBy={sortBy}
-            isImageVisible={isImageVisible}
+            // isImageVisible={isImageVisible}
           />
         )}
       </div>
         <ScrollToTopButton></ScrollToTopButton>
-        <button className="floating-button" onClick={handleToggleImage}>
+        {/* <button className="floating-button" onClick={handleToggleImage}>
           {isImageVisible ? 'Hide' : 'Show'}
-        </button>
+        </button> */}
     </div>
   );
 };
@@ -173,7 +173,7 @@ const RoleList = ({
   showBattlefieldEffect,
   showDoubleFinishingEffect,
   sortBy,
-  isImageVisible,
+  // isImageVisible,
 }) => {
 
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
@@ -231,76 +231,83 @@ const RoleList = ({
         />
       )}
       {currentPage === '能力資訊' && attribute === 'doubleFinishingEffect' && (
-        <>
-          <CheckBoxWrapper>
-            <CheckBox id="checkbox" type="checkbox" checked={genesis} onChange={handleSwitchToggle}/>
-            <CheckBoxLabel htmlFor="checkbox"/>
-          </CheckBoxWrapper>
-        </>
+        <CheckBoxWrapper>
+          <CheckBox id="checkbox" type="checkbox" checked={genesis} onChange={handleSwitchToggle}/>
+          <CheckBoxLabel htmlFor="checkbox"/>
+        </CheckBoxWrapper>
       )}
       <table className="role-table">
         <thead>
           <tr>
-            <th rowSpan="2" style={{width: "17%"}}>名稱</th>
+            <th rowSpan="2" style={{width: "16%"}}>名稱</th>
             {!hideTd500 && <th rowSpan="2" style={{width: "13%"}}>職業群</th>}
             {!hideTd500 && <th rowSpan="2" style={{width: "13%"}}>類別</th>}
             {showSkills && <th>傳授技能</th>}
             {showBattlefieldEffect && <th>效果</th>}
             {showBattlefieldEffect && !hideTd700 && <th style={{width: "7.5%"}}>B</th>}
             {showBattlefieldEffect && !hideTd700 && <th style={{width: "7.5%"}}>A</th>}
-            {showBattlefieldEffect && !(hideTd700 && isImageVisible) && <th style={{width: "7.5%"}}>S</th>}
+            {showBattlefieldEffect && !hideTd700 && <th style={{width: "7.5%"}}>S</th>}
             {showBattlefieldEffect && <th style={{width: "7.5%"}}>SS</th>}
-            {showBattlefieldEffect && !(hideTd700 && isImageVisible) && <th style={{width: "7.5%"}}>SSS</th>}
+            {showBattlefieldEffect && <th style={{width: "7.5%"}}>SSS</th>}
             {showDoubleFinishingEffect && (
               <>
                 {attribute === 'attackSpeed' && (
                   <>
-                    <th>武器係數</th>
-                    <th>常駐攻速</th>
+                    <th style={{width: "29%"}}>武器係數</th>
+                    <th style={{width: "29%"}}>常駐攻速</th>
                   </>
                 )}
                 {attribute === 'bossDamage' && (
                   <>
-                    <th>Ｂ傷</th>
-                    <th>無視</th>
+                    <th style={{width: "29%"}}>Ｂ傷</th>
+                    <th style={{width: "29%"}}>無視</th>
                   </>
                 )}
                 {attribute === 'criticalChance' && (
                   <>
-                    <th>暴率%</th>
-                    <th>暴傷%</th>
+                    <th style={{width: "29%"}}>暴率%</th>
+                    <th style={{width: "29%"}}>暴傷%</th>
                   </>
                 )}
                 {attribute === 'doubleFinishingEffect' && (
                   <>
-                    <th>雙終效益</th>
-                    <th className="tooltip">臨界%攻</th>
+                    <th style={{width: "29%"}}>雙終效益</th>
+                    <th style={{width: "29%"}} className="tooltip">臨界%攻</th>
                   </>
                 )}
               </>
             )}
           </tr>
           {showDoubleFinishingEffect && attribute === 'doubleFinishingEffect' && genesis && (
-            <tr><th colSpan="2">{isImageVisible ? <></> : <>創世：</>}破壞的雅達巴特</th></tr>
+            <tr><th colSpan="2">破壞的雅達巴特</th></tr>
           )}
         </thead>
         <tbody>
           {sortedRoleData.map((role) => (
             <tr key={role.job}>
               <td>
-                {isImageVisible && (
-                  <><img src={('https://hiteku.github.io/img/ms/role/' + role.job + '.png')} style={{width: "115px"}} alt="" /><br/></>
-                )}
+                <img src={('https://hiteku.github.io/img/ms/role/' + role.job + '.png')} style={{width: "115px"}} alt="" /><br/>
                 {role.job}
               </td>
               {!hideTd500 && <td>{role.group}</td>}
               {!hideTd500 && <td>{role.class}</td>}
-              {showSkills && !role.skills.includes('々') &&(
+              {showSkills && !role.skills.includes('々') && (
                 <td
                   style={{ textAlign: 'left', verticalAlign: 'top' }}
                   rowSpan={(role.skills.includes('時之祝福')) ? 1 : parseInt(role.skills.split('\n')[0].match(/\d+/)) / 2}
                 >
-                  {role.skills.split('\n').map((skill, index) => (
+                  {role.skill.map((skill, index) => (
+                    <React.Fragment key={index}>
+                      {index === 0 ? (
+                        <b style={{ display: 'block', textAlign: 'center' }}>{skill}</b>
+                      ) : (
+                        <><br /><b>{skill.split('→')[0]}</b>{skill.split('→').slice(1)}<br /></>
+                      )}
+                      
+                      
+                    </React.Fragment>
+                  ))}
+                  {/* {role.skills.split('\n').map((skill, index) => (
                     <React.Fragment key={index}>
                       {index === 0 ? (
                         <strong style={{ display: 'block', textAlign: 'center' }}>{skill}</strong>
@@ -309,14 +316,14 @@ const RoleList = ({
                       )}
                       <br />
                     </React.Fragment>
-                  ))}
+                  ))} */}
                 </td>
               )}
               {showBattlefieldEffect && (
                 <>
                   <td>{role.battlefieldEffect[0].split('+')[0]}</td>
                   {role.battlefieldEffect.map((effect, index) => (
-                    (hideTd700 && index < 2) || ((hideTd700 && isImageVisible) && index !== 3) || (
+                    (hideTd700 && index !== 3 && index !== 4) || (
                       <td key={index}>{effect.split('+')[1]}</td>
                     )
                   ))}
@@ -357,13 +364,19 @@ const RoleList = ({
               src={`https://hiteku.vercel.app/static/assets/icon/bahamut.png`}
               alt="imgBahamut"
             />
-          </a>
-          {/* </a>&nbsp;
+          </a>&nbsp;
           <a href="https://www.youtube.com/Hiteku" target="_blank" rel="noopener noreferrer">
             <img
               src={`https://hiteku.vercel.app/static/assets/icon/youtube.png`}
               alt="imgYoutube"
-            /> */} © Hiteku&nbsp;
+            />
+          </a> © Hiteku&nbsp;
+          {(currentPage === '戰地拼圖' || currentPage === '傳授技能') && (
+            <><span>更新於V276版本．資料來源：</span>
+            <a className="src" href="https://forum.gamer.com.tw/Co.php?bsn=7650&sn=6203763" target="_blank" rel="noreferrer">
+              傳授與角色卡2026版
+            </a></>
+          )}
           {currentPage === '能力資訊' && (
             <>
               {(attribute === 'attackSpeed' || attribute === 'criticalChance' )&& (
@@ -373,7 +386,7 @@ const RoleList = ({
                 </a></>
               )}
               {attribute === 'doubleFinishingEffect' && (
-                <><span>更新於V259版本．資料來源：</span>
+                <><span>更新於V267版本．資料來源：</span>
                 <a className="src" href="https://forum.gamer.com.tw/Co.php?bsn=7650&sn=6444987" target="_blank" rel="noreferrer">
                   各職業終傷萌獸效益統整
                 </a></>
@@ -414,7 +427,7 @@ const ScrollToTopButton = () => {
 
   const buttonStyles = {
     position: 'fixed',
-    bottom: '75px',
+    bottom: '20px',
     right: '20px',
     borderRadius: '50%',
     background: '#222',
