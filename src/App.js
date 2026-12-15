@@ -206,9 +206,9 @@ const RoleList = ({
 
   const sortedRoleData = roles.sort((a, b) => {
     if (sortBy === "group") {
-      return a.group.localeCompare(b.group) || a.skills.localeCompare(b.skills);
+      return a.group.localeCompare(b.group) || a.skill[0].localeCompare(b.skill[0]);
     } else if (sortBy === "class") {
-      return a.class.localeCompare(b.class) || a.skills.localeCompare(b.skills);
+      return a.class.localeCompare(b.class) || a.skill[0].localeCompare(b.skill[0]);
     } else if (sortBy === "battlefieldEffect" && showBattlefieldEffect) {
       return a.sortType - b.sortType;
     } else if (sortBy === "doubleFinishingEffect" && showDoubleFinishingEffect) {
@@ -291,10 +291,10 @@ const RoleList = ({
               </td>
               {!hideTd500 && <td>{role.group}</td>}
               {!hideTd500 && <td>{role.class}</td>}
-              {showSkills && !role.skills.includes('々') && (
+              {showSkills && !role.skill[0].includes('々') && (
                 <td
                   style={{ textAlign: 'left', verticalAlign: 'top' }}
-                  rowSpan={(role.skills.includes('時之祝福')) ? 1 : parseInt(role.skills.split('\n')[0].match(/\d+/)) / 2}
+                  rowSpan={(role.skill[0].includes('時之祝福')) ? 1 : parseInt(role.skill[1].match(/^Lv\.(\d+)/)[1]) / 2}
                 >
                   {role.skill.map((skill, index) => (
                     <React.Fragment key={index}>
